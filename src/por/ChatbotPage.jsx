@@ -11,8 +11,7 @@ import {
 import { motion, AnimatePresence } from "framer-motion";
 import jeetAvatar from "../assets/jeet-avatar-new.png";
 import avatarVideo from "../assets/jeet-wave.webm";
-
-const API_URL = (import.meta.env.VITE_CHAT_API_URL || "https://portfolio-chatbot-2-6nem.onrender.com").replace(/\/$/, "");
+import { CHAT_API_URL as API_URL } from "./utils.js";
 
 const greeting = {
   role: "model",
@@ -364,16 +363,16 @@ export default function ChatbotPage({ theme: propTheme }) {
 
       {/* BEGIN: MainHeader */}
       <header
-        className={`w-full px-4 sm:px-10 py-3.5 sm:py-4 flex items-center justify-between z-20 backdrop-blur-md border-b sticky top-0 transition-all ${
+        className={`w-full px-4 sm:px-10 py-3 sm:py-4 flex items-center justify-between z-30 backdrop-blur-md border-b sticky top-0 transition-all ${
           isDark
             ? "bg-[#09090b]/80 border-white/10"
             : "bg-white/75 border-slate-100"
         }`}
       >
-        {/* Back to Portfolio Action */}
+        {/* Back to Portfolio Action (Desktop) */}
         <a
           href="/"
-          className={`group flex items-center gap-2 text-sm font-semibold transition-colors py-1.5 px-3 rounded-xl ${
+          className={`hidden sm:flex group items-center gap-2 text-sm font-semibold transition-colors py-1.5 px-3 rounded-xl ${
             isDark
               ? "text-slate-300 hover:text-violet-400 hover:bg-violet-950/40"
               : "text-slate-600 hover:text-violet-600 hover:bg-violet-50/60"
@@ -384,10 +383,10 @@ export default function ChatbotPage({ theme: propTheme }) {
           <span>Back to Portfolio</span>
         </a>
 
-        {/* Top Right Agent Card & Status */}
-        <div className="flex items-center gap-2 sm:gap-3">
+        {/* Agent Card & Desktop Actions / Mobile Menu Button */}
+        <div className="flex w-full sm:w-auto items-center justify-between sm:justify-end gap-2 sm:gap-3">
           <div
-            className={`flex items-center gap-3.5 pl-2 pr-4 py-1.5 rounded-full border shadow-xs ${
+            className={`flex items-center gap-2.5 sm:gap-3.5 pl-2 pr-3 sm:pr-4 py-1.5 rounded-full border shadow-xs ${
               isDark
                 ? "bg-[#131620] border-white/10 text-slate-200"
                 : "bg-white border-slate-200/80 text-slate-800"
@@ -414,12 +413,12 @@ export default function ChatbotPage({ theme: propTheme }) {
             </div>
             <div className="flex flex-col text-left">
               <div className="flex items-center gap-1.5 leading-tight">
-                <span className="text-xs font-bold">Ask about Jeet</span>
-                <span className="text-[10px] font-semibold tracking-wide bg-violet-100 dark:bg-violet-950 text-violet-700 dark:text-violet-300 px-1.5 py-0.5 rounded-full uppercase">
+                <span className="text-xs font-bold whitespace-nowrap">Ask about Jeet</span>
+                <span className="text-[10px] font-semibold tracking-wide bg-violet-100 dark:bg-violet-950 text-violet-700 dark:text-violet-300 px-1.5 py-0.5 rounded-full uppercase whitespace-nowrap">
                   AI Agent
                 </span>
               </div>
-              <span className="text-[11px] font-medium text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
+              <span className="text-[11px] font-medium text-emerald-600 dark:text-emerald-400 flex items-center gap-1 whitespace-nowrap">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                 {backendStatus === "ready"
                   ? "Ready to answer"
@@ -430,13 +429,13 @@ export default function ChatbotPage({ theme: propTheme }) {
             </div>
           </div>
 
-          {/* Reset chat button */}
+          {/* Reset chat button (Desktop) */}
           {messages.length > 1 && (
             <button
               type="button"
               onClick={resetChat}
               title="Reset conversation"
-              className={`flex h-9 w-9 items-center justify-center rounded-full border transition-all ${
+              className={`hidden sm:flex h-9 w-9 items-center justify-center rounded-full border transition-all ${
                 isDark
                   ? "border-white/10 bg-[#131620] text-slate-400 hover:text-violet-400 hover:border-violet-500/40"
                   : "border-slate-200/80 bg-white text-slate-500 hover:text-violet-600 hover:border-violet-300"
@@ -447,12 +446,12 @@ export default function ChatbotPage({ theme: propTheme }) {
             </button>
           )}
 
-          {/* Theme Toggle */}
+          {/* Theme Toggle (Desktop) */}
           <button
             type="button"
             onClick={toggleTheme}
             title={isDark ? "Switch to light mode" : "Switch to dark mode"}
-            className={`flex h-9 w-9 items-center justify-center rounded-full border transition-all ${
+            className={`hidden sm:flex h-9 w-9 items-center justify-center rounded-full border transition-all ${
               isDark
                 ? "border-white/10 bg-[#131620] text-amber-400 hover:text-amber-300 hover:border-amber-500/40"
                 : "border-slate-200/80 bg-white text-slate-500 hover:text-violet-600 hover:border-violet-300"
@@ -461,6 +460,20 @@ export default function ChatbotPage({ theme: propTheme }) {
           >
             {isDark ? <Sun size={15} /> : <Moon size={15} />}
           </button>
+
+          {/* Mobile Back Icon */}
+          <a
+            href="/"
+            className={`flex sm:hidden h-10 w-10 items-center justify-center rounded-full border transition-all ${
+              isDark
+                ? "border-white/10 bg-[#131620] text-slate-200 hover:border-violet-500/40 hover:text-violet-400"
+                : "border-slate-200/80 bg-white text-slate-700 hover:border-violet-300 hover:text-violet-600"
+            }`}
+            aria-label="Back to Portfolio"
+            title="Back to Portfolio"
+          >
+            <ArrowLeft size={18} />
+          </a>
         </div>
       </header>
       {/* END: MainHeader */}

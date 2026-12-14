@@ -12,6 +12,7 @@ import Footer from './por/Footer.jsx';
 import IntroLoader from './por/IntroLoader.jsx';
 import ResumeChatbot from './por/ResumeChatbot.jsx';
 import ChatbotPage from './por/ChatbotPage.jsx';
+import { pingChatApi } from './por/utils.js';
 function App() {
   const isChatbotPage = window.location.pathname === '/chatbot';
   // Don't gate first render on browser storage; storage can be unavailable.
@@ -29,6 +30,13 @@ function App() {
     document.documentElement.setAttribute("data-theme", theme);
     window.localStorage.setItem("portfolio-theme", theme);
   }, [theme]);
+
+  useEffect(() => {
+    // Keep Render chatbot API warm by sending a "hi" ping on load and every 5 minutes
+    pingChatApi();
+    const intervalId = window.setInterval(pingChatApi, 5 * 60 * 1000);
+    return () => window.clearInterval(intervalId);
+  }, []);
 
   useEffect(() => {
     // Prevent scrolling during intro loader
